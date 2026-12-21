@@ -9,6 +9,14 @@ Dos prácticas del máster de 2024, revisadas y ejecutadas de nuevo con datos p�
 | Clasificación de dígitos manuscritos | [Entrenamiento y evaluación](ml_portfolio/digits.py) | [MNIST](notebooks/02-digits.ipynb) | [Matrices de confusión](results/mnist.json) |
 | Predicción de gasto mensual | [Evaluación temporal](ml_portfolio/forecast.py) | [H02](notebooks/01-forecast.ipynb) | [Cinco periodos de prueba](results/h02.json) |
 
+## Comprueba los resultados solo con Python
+
+Desde la raíz del repositorio puedes ejecutar [dos pruebas](tests/test_reports.py) con la biblioteca estándar. Una calcula la diferencia de 173 errores a partir de las matrices de confusión. La otra cuenta en cuántos años gana AR(48) a partir de las diferencias mensuales. Ambas usan los resultados guardados y funcionan sin conexión ni entrenamiento.
+
+```bash
+python3 -m unittest discover -s tests -p test_reports.py -v
+```
+
 ## ¿Qué dígitos reconoce mejor la red convolucional?
 
 En 10.000 imágenes de prueba, la red convolucional cometió **173 errores menos**. La mayor diferencia se dio al reconocer el dígito 3, con 23 errores frente a los 72 de la red densa. El ocho siguió siendo el dígito con mayor tasa de error.

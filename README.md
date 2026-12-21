@@ -9,6 +9,14 @@ Two experiments from my 2024 coursework, rebuilt with public data. Each notebook
 | Handwritten digit classification | [Train and evaluate](ml_portfolio/digits.py) | [MNIST](notebooks/02-digits.ipynb) | [Confusion matrices](results/mnist.json) |
 | Monthly expenditure forecasting | [Backtest](ml_portfolio/forecast.py) | [H02](notebooks/01-forecast.ipynb) | [Five test periods](results/h02.json) |
 
+## Check the results with Python alone
+
+From the repository root, run the [two checks](tests/test_reports.py) with the standard library. They recalculate the 173-error difference from the confusion matrices and count how often AR(48) wins from the monthly errors. They use the saved results, so you can run them offline without training either model.
+
+```bash
+python3 -m unittest discover -s tests -p test_reports.py -v
+```
+
 ## What changed when I used a convolutional network?
 
 On 10,000 test images, the convolutional network made **173 fewer mistakes**. Its biggest gain was on handwritten threes, with 23 mistakes instead of 72. Eights still had the highest error rate.
